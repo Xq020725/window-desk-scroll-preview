@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111b25">
+<meta name="description" content="窗边小书桌：纯 CSS view() 滚动淡入动效独立预览。">
+<title>窗边小书桌 · 滚动淡入试验</title>
+<style>
+:root{color-scheme:dark;--ink:#f5eee2;--muted:#d2c7b7;--gold:#d8b98a;--deep:#101820;--line:rgba(244,231,210,.22)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#101820}
+body{margin:0;background:#101820;color:var(--ink);font-family:ui-serif,"Songti SC","STSong",Georgia,serif;min-width:320px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-color:#172530;background-image:radial-gradient(ellipse at 48% 0%,#314253 0%,#172530 44%,#101820 85%)}
+.wrap{width:min(100% - 40px,900px);margin:0 auto}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font:12px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.13em;color:#e4d5bf}
+.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:25px;height:25px;border:1px solid #c5a982;border-radius:50%;display:grid;place-items:center;font:14px Georgia;color:#e8ca9b}.top-note{color:#c1c6c7;letter-spacing:.05em}
+.intro{min-height:68vh;display:flex;flex-direction:column;justify-content:center;padding:62px 0 78px;position:relative}
+.kicker{font:11px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:12px}.kicker::before{content:"";width:30px;height:1px;background:var(--gold)}
+h1{font-size:clamp(36px,7.7vw,66px);font-weight:400;letter-spacing:.045em;line-height:1.28;margin:22px 0 16px;max-width:720px;text-wrap:balance}
+.lede{font-size:clamp(15px,2.4vw,18px);line-height:1.9;color:#d7d1c8;max-width:540px;margin:0}
+.scroll-hint{position:absolute;bottom:25px;left:0;display:flex;align-items:center;gap:12px;color:#bbc4c5;font:11px ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em}.scroll-hint i{height:35px;width:1px;background:linear-gradient(#d8b98a,transparent);display:block;animation:hint 1.8s ease-in-out infinite}@keyframes hint{50%{transform:scaleY(.62);transform-origin:top;opacity:.55}}
+.scene-section{padding:0 0 110px;scroll-margin-top:28px}
+.scene-label{display:flex;align-items:center;gap:14px;margin:0 0 16px;color:#e1c7a3;font:11px ui-sans-serif,system-ui,sans-serif;letter-spacing:.16em}.scene-label::after{content:"";height:1px;background:var(--line);flex:1}
+.scene-card{position:relative;min-height:clamp(440px,66vw,590px);border:1px solid rgba(230,217,197,.27);border-radius:5px;overflow:hidden;background-color:#263643;background-image:linear-gradient(180deg,rgba(10,17,22,.02) 12%,rgba(10,17,22,.12) 43%,rgba(9,15,20,.76) 100%),url("https://raw.githubusercontent.com/Xq020725/window-desk-twilight/main/assets/lake.webp");background-position:center 48%;background-size:cover;box-shadow:0 24px 65px rgba(0,0,0,.28);isolation:isolate}
+.scene-card::before{content:"";position:absolute;inset:12px;border:1px solid rgba(243,228,203,.23);pointer-events:none;z-index:1}
+.scene-topline{position:absolute;top:34px;left:36px;right:36px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#f2e4cf;font:10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.18em;text-shadow:0 1px 10px #15212b}
+.window-dots{display:flex;gap:5px}.window-dots i{display:block;width:3px;height:3px;border-radius:50%;background:#e6d2b4;opacity:.72}
+.frost-card{position:absolute;left:clamp(25px,8vw,74px);bottom:clamp(31px,8vw,66px);width:min(470px,calc(100% - 50px));padding:24px 25px 22px;background:linear-gradient(135deg,rgba(238,232,221,.18),rgba(219,225,225,.08));border:1px solid rgba(255,248,234,.39);border-radius:3px;box-shadow:0 14px 40px rgba(4,10,14,.24);backdrop-filter:blur(15px) saturate(112%);-webkit-backdrop-filter:blur(15px) saturate(112%)}
+.frost-kicker{font:10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.19em;color:#ead3b0;margin:0 0 12px}
+.frost-card h2{font-size:clamp(25px,5vw,38px);font-weight:400;letter-spacing:.035em;line-height:1.4;margin:0 0 12px;text-shadow:0 2px 14px rgba(0,0,0,.28)}
+.frost-card p{font-size:14px;line-height:1.85;color:#f1ece4;margin:0;max-width:390px;text-shadow:0 1px 9px rgba(0,0,0,.34)}
+.card-foot{display:flex;align-items:center;gap:12px;margin-top:19px;color:#efdbbd;font:10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em}.card-foot::before{content:"";height:1px;width:28px;background:#e2c398}
+.caption{margin:14px 2px 0;display:flex;justify-content:space-between;gap:12px;color:#c4c5c2;font:11px/1.6 ui-sans-serif,system-ui,sans-serif}.caption span:last-child{color:#d8bd96}
+.endnote{padding:25px 0 52px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:#bfc6c5;font:11px/1.7 ui-sans-serif,system-ui,sans-serif;letter-spacing:.03em}.endnote b{font-weight:500;color:#e1c7a3}
+/* 静态回退：不支持 view() 的浏览器照常显示全部内容。 */
+.reveal{opacity:1;transform:none}
+@keyframes card-reveal{from{opacity:0;transform:translateY(30px) scale(.986)}to{opacity:1;transform:translateY(0) scale(1)}}
+@supports (animation-timeline:view()){
+ .reveal{animation:card-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-hint i{animation:none}.reveal{animation:none!important;opacity:1;transform:none}}
+@media(max-width:520px){.wrap{width:min(100% - 32px,900px)}.topbar{height:59px}.top-note{font-size:10px}.intro{min-height:67svh;padding:48px 0 75px}h1{font-size:clamp(35px,10vw,47px);margin-top:19px}.scene-section{padding-bottom:72px}.scene-card{min-height:560px;background-position:54% center}.scene-topline{top:28px;left:28px;right:28px;font-size:9px}.frost-card{left:25px;bottom:34px;width:calc(100% - 50px);padding:21px 20px 20px}.frost-card p{font-size:13px}.caption{font-size:10px}.endnote{flex-direction:column;gap:5px;padding-bottom:35px}}
+@media(min-width:521px){.scene-section{padding-bottom:125px}}
+</style>
+</head>
+<body>
+<header class="topbar wrap"><div class="brand"><span class="brand-mark">窗</span><span>窗边小书桌</span></div><span class="top-note">暮光 · 一屏动效试验</span></header>
+<main>
+<section class="intro wrap" aria-labelledby="page-title"><p class="kicker">A little pause by the window</p><h1 id="page-title">把黄昏，留在<br>一张小书桌上。</h1><p class="lede">沿用暮光版的湖畔窗景与安静色调，挑一张「场景介绍卡」试试纯 CSS 滚动淡入。</p><div class="scroll-hint"><i aria-hidden="true"></i><span>向下滚动，看看卡片轻轻浮现</span></div></section>
+<section class="scene-section wrap" aria-label="黄昏窗边场景介绍"><p class="scene-label">01　窗边的黄昏</p><article class="scene-card reveal"><div class="scene-topline"><span>WINDOWSIDE · TWILIGHT</span><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="frost-card"><p class="frost-kicker">给自己留一个靠窗的位置</p><h2>一张随时可以<br>坐下的窗边书桌。</h2><p>窗外是慢慢沉下来的蓝，桌边留着一点暖光。想写字、发呆，或只是安静地坐一会儿，都可以。</p><div class="card-foot">灯亮了，夜色也温柔了。</div></div></article><div class="caption"><span>场景卡片 · 进入视口时淡入并轻轻上浮</span><span>CSS view()</span></div></section>
+</main>
+<footer class="endnote wrap"><span><b>独立试验版</b>　不会修改原站</span><span>不支持滚动时间线时，卡片保持静态可读。</span></footer>
+</body>
+</html>
